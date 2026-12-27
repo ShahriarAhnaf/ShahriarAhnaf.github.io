@@ -22,6 +22,12 @@ Research checked September 5, 2026. Public sources only. The site is a personal 
 
 Do not use ahnaflabs.com; it belongs to a different person.
 
+## RideSafe and homepage story — November 20, 2026
+
+- RideSafe identity and all five team members: [University of Waterloo 2026 ECE capstone showcase, Project 35](https://uwaterloo.ca/capstone-design/project-abstracts/2026-capstone-design-projects/2026-electrical-and-computer-engineering-capstone-designs#35), checked November 20, 2026.
+- The homepage connects the existing VM and CubeSolver accounts with the RideSafe team project and current Simantic work. It does not claim RideSafe caused Simantic to be founded.
+- The capstone story and its two prototype photographs use the local team's March 31, 2026 final report. Detailed source notes are in `content/DRAFTS.md`. Publication is prepared for December 25, 2026.
+
 ## Company logos
 
 - Neuralink symbol: https://neuralink.com/favicon.png (official site favicon).

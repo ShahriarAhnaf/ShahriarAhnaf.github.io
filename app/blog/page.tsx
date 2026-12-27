@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { getPosts, formatDate } from '../../lib/posts';
 export const metadata: Metadata = {
   title: 'Writing — Ahnaf Shahriar',
-  description: 'Notes on software, hardware, and building things.',
+  description: 'Engineering stories by Ahnaf Shahriar: a Rubik’s cube solver, an LC-3 virtual machine, and RideSafe, a Waterloo cycling-safety capstone.',
   alternates: { canonical: 'https://shahriarahnaf.github.io/blog/' },
+  openGraph: { type: 'website', title: 'Writing — Ahnaf Shahriar', description: 'Projects, implementation details, and lessons from building software and hardware.', url: 'https://shahriarahnaf.github.io/blog/' },
 };
 export default function Blog() {
   const posts = getPosts();

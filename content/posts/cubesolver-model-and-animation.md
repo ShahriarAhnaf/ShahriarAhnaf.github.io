@@ -1,55 +1,152 @@
 ---
-title: "I'm bad at solving Rubik's cubes, so I made a solver"
-date: "2026-09-06"
-description: "A hobby project about turning something I can't do very well into something I can build, understand, and keep improving."
-draft: true
+title: "A Rubik's cube, some bit shifts, and the bus ride home"
+date: "2026-10-02"
+description: "The best part of building my cube solver was coming up with a representation of my own, on bus rides home."
+draft: false
 ---
 
-I'm bad at solving Rubik's cubes. So I wanted to make something that could solve one for me.
+I'm bad at solving Rubik's cubes, so naturally I decided to write a program that could solve one. A very reasonable amount of extra work to avoid practicing.
 
-Writing a solver is a fairly elaborate response to being bad at a puzzle. But it gives me a reason to get into the parts I enjoy: representing things in code, figuring out how they work, and making something I can actually interact with.
+I used to work on [CubeSolver](https://github.com/ShahriarAhnaf/CubeSolver) on my bus rides home. The best part of coding it was trying to come up with my own way to represent the cube using bit shifts.
 
-That's where [CubeSolver](https://github.com/ShahriarAhnaf/CubeSolver) comes from. It's a C++ project with an OpenGL cube you can scramble and watch solve itself. It's also an ongoing excuse to learn algorithms and graphics through a problem I can hold in my hands.
+A cube has faces and colors. My program needed numbers. Figuring out how to get from one to the other was a problem I could spend a bus ride working on.
 
-## How do you put a cube in a computer?
+## Making up my own representation
 
-Before the program can solve anything, it needs a way to describe the cube.
+A cube looks simple enough until you try to put it in memory. What do you store? How do you pick out one sticker? When you turn a face, where does everything go?
 
-A person sees colors and pieces. The program needs values it can store and operations it can repeat. What does a face look like in memory? When I turn it, which stickers on the neighboring faces move with it? How do I tell whether a move did what I intended?
+I wanted to work out a representation myself. This is the ASCII layout from [my header file](https://github.com/ShahriarAhnaf/CubeSolver/blob/67796f5a34653f2ea4870553bf978b9a8a89c76e/Core/Inc/Cube.h), with the comment markers removed:
 
-My implementation uses six 64-bit integers for the faces, with the surrounding stickers packed into byte-sized slots. Shifts and masks let the code read and change those positions. You can see the layout in [Cube.h](https://github.com/ShahriarAhnaf/CubeSolver/blob/67796f5a34653f2ea4870553bf978b9a8a89c76e/Core/Inc/Cube.h).
+```text
+The sides:
 
-That gives bit manipulation a purpose. The bits correspond to something visible, and a mistake can put a sticker on the wrong side of the cube.
+   U
+ L F R B
+   D
 
-There is a nice small starting point here for anyone who wants to try a similar project: represent a solved cube, implement one turn, and implement its inverse. Being able to scramble it correctly is already something you have built.
+Color wise:
 
-## Teach it a little at a time
+         W W W
+         W W W
+         W W W
 
-Once the moves work, there is the harder question: which moves should the program make?
+ B B B   R R R   G G G   O O O
+ B B B   R R R   G G G   O O O
+ B B B   R R R   G G G   O O O
 
-The recent solver uses a beginner-style progression, building the first layers with search and using a small collection of algorithms for the last layer. The details are in [the solver change](https://github.com/ShahriarAhnaf/CubeSolver/pull/19).
+         Y Y Y
+         Y Y Y
+         Y Y Y
 
-A useful part of that design is being able to describe a partially solved cube. A stage can care about a few positions while leaving others alone. Later stages include the pieces already solved so that the next bit of progress keeps the earlier work intact.
+Index wise per face:
 
-It makes the problem easier to follow. There are intermediate goals to inspect, and each completed stage can become something the visualizer shows.
+            0  1  2
+            7     3
+            6  5  4
 
-## I want to see it happen
+Centers:
 
-The visual part matters to me. I want to scramble a cube, ask the solver to deal with it, and watch the moves happen.
+   0
+ 1 2 3 4
+   5
+```
 
-The current controls are simple: `M` scrambles, Space solves, and `T` shows a text view of the cube. The [README has a scramble-and-solve demo](https://github.com/ShahriarAhnaf/CubeSolver/blob/67796f5a34653f2ea4870553bf978b9a8a89c76e/README.md).
+The useful detail is the numbering around each face. The eight non-center stickers form a clockwise ring. Each sticker's color gets one byte, so that ring fits inside a single 64-bit integer. The center stays fixed during a face turn and isn't packed into that ring.
 
-Getting there involves its own learning. The cube model and the renderer have to agree about what a turn means. The recent work included fixing a rotation-direction mismatch between them. That's one detail along the way; the thing I want at the end is a cube I can play with and a solution I can follow.
+Here is how those positions sit in the integer, from the most significant byte to the least significant:
 
-## A project I can come back to
+```text
+Position:  [ 0 ][ 1 ][ 2 ][ 3 ][ 4 ][ 5 ][ 6 ][ 7 ]
+Bit range: 63:56 55:48 47:40 39:32 31:24 23:16 15:8  7:0
+```
 
-I returned to CubeSolver after a long break. The revival includes AI-assisted implementation, which I've noted in the repository. It gives me another way to work through the architecture and bring more of the project to life.
+A mask picks out a sticker's byte; a shift brings it down to a color value. But the fun part is what this layout does for turning a face.
 
-I want this page to grow with it: how I represent the cube, how the solver changes, and what I learn when I try something new. Having the code and an explanation together gives me somewhere to return to, and gives another hobbyist a starting point.
+## A turn is a bit rotation
 
-The original reason is still pretty simple. I'm bad at solving cubes, and making a solver sounded fun.
+A clockwise quarter-turn moves each sticker two places around that ring. Using letters to track the original stickers:
 
-## Work record
+```text
+Before                  After clockwise turn
 
-- **September 2026:** the revived solver and visualizer were merged, with a scramble-and-solve demo added to the repository.
-- **September 6, 2026:** started this account of why I made the project and how it works, based on the implementation at commit `67796f5`.
+ A B C                   G H A
+ H . D                   F . B
+ G F E                   E D C
+
+Packed before: [ A ][ B ][ C ][ D ][ E ][ F ][ G ][ H ]
+Packed after:  [ G ][ H ][ A ][ B ][ C ][ D ][ E ][ F ]
+```
+
+Two bytes are 16 bits. Shift the integer right by 16, then wrap the two bytes that fell off back around to the top. Here is the operation from `generic_turn`, with the constants written out and comments added:
+
+```cpp
+static uint64_t generic_turn(uint64_t face) {
+    uint64_t temp = face & 0xFFFFULL; // Save the last two stickers.
+    face >>= 16;                    // Move the other six down.
+    temp <<= 48;                    // Wrap the saved two to the top.
+    return face | temp;             // Combine them.
+}
+```
+
+The reverse turn does the opposite: save the top two bytes, shift left by 16, and wrap the saved bytes to the bottom. [Both helpers are in Cube.cpp.](https://github.com/ShahriarAhnaf/CubeSolver/blob/67796f5a34653f2ea4870553bf978b9a8a89c76e/Core/src/Cube.cpp)
+
+That rotates the face itself. A real cube turn also moves stickers on the four neighboring faces.
+
+For the upper face, those are the top rows of the left, front, right, and back faces. Positions `0`, `1`, and `2` are the top row in each packed integer, so the mask is `0xFFFFFF0000000000`: keep the top three bytes.
+
+```text
+After a U turn, each top row comes from:
+
+ L <- F <- R <- B <- old L
+
+The other five stickers on each side face stay where they were.
+```
+
+This is one iteration of the code in `U`, with the face indices labeled:
+
+```cpp
+faces[0] = generic_turn(faces[0]); // Rotate U itself.
+uint64_t anti_mask = ~mask_upper;
+uint64_t temp = faces[1];         // Save old L before overwriting it.
+
+faces[1] &= anti_mask; faces[1] |= (faces[2] & mask_upper); // L <- F
+faces[2] &= anti_mask; faces[2] |= (faces[3] & mask_upper); // F <- R
+faces[3] &= anti_mask; faces[3] |= (faces[4] & mask_upper); // R <- B
+faces[4] &= anti_mask; faces[4] |= (temp & mask_upper);     // B <- old L
+```
+
+Each `&= anti_mask` clears the destination row. Each `|=` puts the incoming row into that space. The temporary copy keeps the original left row available for the final swap.
+
+I liked that choosing where the bits went made a physical movement fall out of a few shifts and masks. I could look at the cube, look at the integer, and work through how one became the other.
+
+That was my favorite part of the project. Before I had a solver, I already had this little problem of how to make a cube exist in code, and I was having fun figuring it out on the way home.
+
+## Taking the long way on purpose
+
+There's a funny tension in the project: I wanted the basic operations to be efficient, but I was happy for the solution to take extra moves.
+
+The method mattered to me. If the program solved the whole thing in a sequence I couldn't follow, I'd still want to know what happened between the scramble and the answer.
+
+The [revived solver](https://github.com/ShahriarAhnaf/CubeSolver/pull/19) works through a beginner-style progression: the cross, corners and middle edges, then the last layer. It doesn't reproduce every decision I'd make with a cube in my hands, but the stages give me something recognizable to watch.
+
+![CubeSolver running in OpenGL, with the cube and rotation controls visible.](/images/cube-demo.png)
+
+In the current version, pressing `M` scrambles the cube and `Space` starts the solve. Each stage animates as the solver finishes it. The [README has a recording](https://github.com/ShahriarAhnaf/CubeSolver#scramble-and-solve).
+
+Being able to watch that happen is a big part of the satisfaction. I can see what the program has accomplished and what it's working toward next.
+
+## Making it 3D
+
+I used AI for the 3D graphics because I hate linear algebra.
+
+I wanted to see the cube on screen and watch the turns happen. Getting help with that part let me bring the project further along and watch it solve a scramble, stage by stage.
+
+My favorite part is still working out that representation on the bus. Choosing where the bits went and how I'd work with them was already a reason to keep coding, even before the whole thing worked.
+
+## Back to the cube in my hands
+
+The version I eventually want to build would run through glasses, with a camera looking at the cube I'm holding and helping me through the solve. That's still an idea for a future version.
+
+If I'm the one making the turns, the stages become even more useful. Finish the cross. Place the next piece. Understand what I'm working toward before moving on.
+
+For now, the cube is on my screen. I like that the project could eventually come back to where it started: me holding a cube, trying to figure out what to do next.

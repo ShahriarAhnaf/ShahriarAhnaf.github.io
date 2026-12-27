@@ -12,6 +12,7 @@ This repository contains the editable React/TypeScript source. Vinext builds it 
 | Companies, roles, dates, logos, expandable experience descriptions | `app/experience.tsx` |
 | Colors, spacing, typography sizes, responsive layouts | `app/globals.css` |
 | Browser title, description, font families | `app/layout.tsx` |
+| Search sitemap and crawler rules | `scripts/finalize-static.mjs`, `public/robots.txt` |
 | Photos and project images | `public/images/` |
 | Company logos | `public/images/companies/` |
 | Favicon | `public/favicon.svg` |
@@ -49,6 +50,8 @@ GitHub Pages uses **GitHub Actions** as its publishing source. There is no manua
 
 `.openai/hosting.json` records the original Sites project and static output directory; GitHub Pages deployment does not require Sites credentials. `CONTENT_SOURCES.md` documents the portfolio's factual sources and image origins.
 
+The publishing repository is https://github.com/ShahriarAhnaf/ShahriarAhnaf.github.io. Local edits become public only after they reach its `main` branch and the Pages workflow succeeds. Check the workflow and live article URLs after publishing.
+
 The former Hugo site and the earlier prebuilt-only version remain in Git history.
 
 ## Publish a Markdown blog post
@@ -61,6 +64,8 @@ The former Hugo site and the earlier prebuilt-only version remain in Git history
 The filename becomes the permanent URL: use lowercase words separated by hyphens. Avoid renaming published files unless you also arrange redirects. Titles, dates, and descriptions are required for published posts; invalid metadata fails the build rather than publishing a broken page.
 
 Markdown supports headings, links, images, quotes, lists, fenced code blocks, and GitHub-style tables. Raw HTML is not executed. Put images under `public/images/blog/` and refer to them as `![Alt text](/images/blog/image.jpg)`. No CMS or server is required. The old Hugo post is preserved as an unpublished draft.
+
+The sitemap includes the homepage, Writing index, and published posts automatically. Draft posts stay out of it. Homepage project cards link to the related writeup when one exists; source-code links remain in the articles.
 
 ## Analytics and Search Console
 

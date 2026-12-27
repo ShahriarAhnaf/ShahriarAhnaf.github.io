@@ -4,11 +4,16 @@ import './globals.css';
 
 const manrope = Manrope({ variable: '--font-manrope', subsets: ['latin'], display: 'swap' });
 const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], display: 'swap' });
+const title = 'Ahnaf Shahriar — Simantic Cofounder & CTO';
+const description = 'Ahnaf Shahriar, cofounder & CTO at Simantic (YC F26). Projects and writing on firmware simulation, embedded systems, and computer architecture.';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://shahriarahnaf.github.io/'),
   verification: { google: 'kejhEBczT_dYCPgZeMa-mbji_ipbjcAWYmMLXO8ZBUA' },
-  title: 'Ahnaf Shahriar — Close to the metal',
-  description: 'Cofounder & CTO at Simantic (YC F26). Embedded systems, computer architecture, and tools that let AI understand the physical world.',
+  title,
+  description,
+  alternates: { canonical: 'https://shahriarahnaf.github.io/' },
+  openGraph: { type: 'website', title, description, url: 'https://shahriarahnaf.github.io/', siteName: 'Ahnaf Shahriar', images: ['/images/ahnaf.jpg'] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

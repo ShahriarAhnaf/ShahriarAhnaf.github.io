@@ -115,6 +115,11 @@ h1 { font-size: clamp(82px, 8.4vw, 132px); line-height: .96; font-weight: 580; l
 .simantic-feature:hover h3 svg { transform: translate(3px, -3px); }
 .featured-projects { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
 .project-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.capstone-feature { display: grid; grid-template-columns: 1fr 1fr; margin-top: 28px; background: #edf0f4; }
+.capstone-feature .project-info { padding: 36px; align-self: center; }
+.capstone-feature .section-kicker { margin-bottom: 14px; }
+.capstone-feature h3 { font-size: 34px; letter-spacing: -.04em; margin-bottom: 12px; }
+.capstone-feature > img { display: block; width: 100%; height: 360px; object-fit: cover; object-position: center 60%; }
 .project-visual { height: 320px; overflow: hidden; position: relative; }
 .cube-visual { background: #e2ede9; padding: 28px 28px 0; }
 .cube-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 5px 5px 0 0; transition: transform .4s; box-shadow: 0 5px 20px #213e3730; }
@@ -228,6 +233,7 @@ h1 { font-size: clamp(82px, 8.4vw, 132px); line-height: .96; font-weight: 580; l
  .more-projects > a { padding: 22px 18px; gap: 12px; }.small-project-icon { width: 36px; height: 36px; }
 }
 @media (max-width: 760px) {
+ .capstone-feature { grid-template-columns: 1fr; }.capstone-feature .project-info { padding: 26px; }.capstone-feature > img { height: 280px; }
  .company-strip { padding: 25px 6%; display: block; }.company-strip > div { margin-top: 22px; flex-wrap: wrap; gap: 25px; justify-content: flex-start; }.brand-logo { width: 95px; }
  .simantic-right { gap: 22px; }.simantic-statement { width: 100%; }.simulation-flow { display: none; }.simantic-statement { border-top: 1px solid #6581ed; }
  .featured-projects, .more-projects, .experience-layout, .about-section { grid-template-columns: 1fr; gap: 24px; }
@@ -253,6 +259,11 @@ h1 { font-size: clamp(82px, 8.4vw, 132px); line-height: .96; font-weight: 580; l
  .experience-list .job-description { padding-left: 0; padding-right: 0; }.about-socials { gap: 18px; }.more-projects h3 { font-size: 18px; }
 }
 
+@media (max-width: 360px) {
+ .site-header { gap: 12px; padding-inline: 5%; }.site-header .wordmark { font-size: 28px; }.site-header nav { gap: 8px; }
+ .hero h1 { font-size: 60px; }.hero-actions { gap: 16px; }.hero-actions .button-primary { gap: 12px; padding-inline: 14px; }
+}
+
 /* Writing shares the portfolio palette, with a quieter reading width. */
 .writing-page { max-width: 1080px; margin: auto; padding: 90px 6% 120px; min-height: 70vh; }
 .writing-heading h1 { font-size: clamp(64px, 10vw, 108px); letter-spacing: -.055em; margin: 0; }
@@ -260,10 +271,10 @@ h1 { font-size: clamp(82px, 8.4vw, 132px); line-height: .96; font-weight: 580; l
 .post-list { margin-top: 64px; border-top: 1px solid var(--border); }
 .post-preview { display: block; padding: 32px 0; border-bottom: 1px solid var(--border); }
 .post-meta { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted-foreground); font-size: 13px; }
-.post-preview h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 550; letter-spacing: -.03em; line-height: 1.2; margin: 14px 0; }
+.post-preview h2, .post-preview h3 { font-size: clamp(26px, 4vw, 36px); font-weight: 550; letter-spacing: -.03em; line-height: 1.2; margin: 14px 0; }
 .post-preview p { color: var(--muted-foreground); max-width: 60ch; }
 .post-read { display: inline-block; margin-top: 20px; color: var(--primary); font-size: 14px; }
-.post-preview:hover h2 { color: var(--primary); }
+.post-preview:hover h2, .post-preview:hover h3 { color: var(--primary); }
 .writing-empty { padding: 32px 0; color: var(--muted-foreground); }
 .article-page { max-width: 840px; padding: 56px 6% 110px; margin: auto; }
 .back-writing { color: var(--primary); font-size: 14px; }
