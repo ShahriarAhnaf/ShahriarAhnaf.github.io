@@ -39,7 +39,7 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-content">
           <div className="intro-line"><span className="status-dot" /> Ahnaf Shahriar <span className="intro-role">Founder & engineer</span></div>
-          <h1 id="hero-title">I learn<br />by building.</h1>
+          <h1 id="hero-title">Stay<br />hard.</h1>
           <p className="hero-description">I’m Ahnaf Shahriar, cofounder & CTO at <a href="https://simantic.dev" target="_blank" rel="noreferrer">Simantic</a>.<br />I build tools that help engineers and AI agents test firmware in simulation.</p>
           <div className="hero-actions"><a className="button-primary" href="#work">Explore my work <ArrowDown size={17} /></a><a className="github-link" href={github} target="_blank" rel="noreferrer"><CodeXml size={18} /> GitHub <ArrowUpRight size={15} /></a></div>
         </div>
